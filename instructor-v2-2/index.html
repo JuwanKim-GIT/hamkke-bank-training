@@ -107,7 +107,7 @@ async function api(name,payload={}){
  if(!res.ok||data?.error||data?.success===false)throw Error(data?.error||data?.message||'요청 실패');return data;
 }
 $('adminModeBtn').onclick=()=>{const t=$('loginType');t.value=t.value==='admin'?'slot':'admin';t.onchange();$('adminModeBtn').textContent=t.value==='admin'?'강사 계정으로 로그인':'관리자 모드';};
-$('loginType').onchange=()=>{const admin=$('loginType').value==='admin';$('slotSelect').hidden=admin;$('email').hidden=!admin;$('email').required=admin;$('accountLabel').textContent=admin?'관리자 이메일':'강사 계정'};
+$('loginType').onchange=()=>{const admin=$('loginType').value==='admin';$('slotSelect').hidden=admin;$('slotSelect').required=!admin;$('email').hidden=!admin;$('email').required=admin;$('accountLabel').textContent=admin?'관리자 이메일':'강사 계정'};
 $('authForm').onsubmit=e=>{e.preventDefault();run(async()=>{
  if(!checkConfig())return;
  const password=$('password').value;
